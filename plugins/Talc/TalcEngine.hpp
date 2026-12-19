@@ -168,6 +168,9 @@ public:
     float detectorDb() const { return mDet; }
     float grNow() const { return std::max(gr[0], gr[1]); }
 
+    // a NaN or infinite sample would stay in the filters, delays and followers for good, so a bad sample becomes silence
+    static inline float cleanIn(float x) { return std::fabs(x) < 1e6f ? x : 0.f; }
+
     void process(const float* inL, const float* inR, float* outL, float* outR, uint32_t n) {
         const int wantOs = osOf(p[kOversampling]), wantLa = laOf(p[kLookahead]); const bool wantSplit = p[kProcessing] > 0.5f;
         const int wantCh = (int)clampf(std::round(p[kChannel]), 0, 2);
@@ -183,9 +186,9 @@ public:
         const int upLat = Oversampler::latency(os) / 2, firLat = split ? firHalf : 0;
         for (uint32_t i = 0; i < n; ++i) {
             sListen += ((listen ? 1.f : 0.f) - sListen) * smooth;
-            hist[0][hp_] = inL[i]; hist[1][hp_] = inR[i];
-            for (int c = 0; c < 2; ++c) mIn[c] = std::max(mIn[c] * meterFall, std::fabs(c ? inR[i] : inL[i]));
-            { const uint32_t w = anaWrite.load() % kAna; ana[w] = 0.5f * (inL[i] + inR[i]); anaWrite.store(anaWrite.load() + 1); }
+            hist[0][hp_] = cleanIn(inL[i]); hist[1][hp_] = cleanIn(inR[i]);
+            for (int c = 0; c < 2; ++c) mIn[c] = std::max(mIn[c] * meterFall, std::fabs(c ? cleanIn(inR[i]) : cleanIn(inL[i])));
+            { const uint32_t w = anaWrite.load() % kAna; ana[w] = 0.5f * (cleanIn(inL[i]) + cleanIn(inR[i])); anaWrite.store(anaWrite.load() + 1); }
             // detector: the input earlier than the audio by the look-ahead
             const int di = (hp_ - firLat - upLat) & histMask;
             float d[2] = { hist[0][di], hist[1][di] };
