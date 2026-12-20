@@ -77,7 +77,7 @@ jobs:
           cp -R bin/*.vst3 bin/*.component bin/*.clap dist/macos-universal/ 2>/dev/null || true
           [ -e bin/Talc.vst ] && cp -R bin/Talc.vst dist/macos-universal/
           cp docs/Talc-Manual.html dist/macos-universal/
-          cd dist && ditto -c -k --keepParent macos-universal Talc-macos-universal.zip
+          python3 .github/archive.py Talc macos-universal
       - uses: actions/upload-artifact@v4
         with:
           name: Talc-macos-universal
@@ -96,7 +96,7 @@ jobs:
       - run: make -C plugins/Talc -j3 WINDOWS=true CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++
       - run: |
           mkdir -p dist/windows-x64 && cp -R bin/Talc.vst3 bin/Talc.clap bin/Talc-vst.dll docs/Talc-Manual.html dist/windows-x64/
-          cd dist && zip -r Talc-windows-x64.zip windows-x64
+          python3 .github/archive.py Talc windows-x64
       - uses: actions/upload-artifact@v4
         with:
           name: Talc-windows-x64
@@ -115,7 +115,7 @@ jobs:
       - run: make -C plugins/Talc -j3
       - run: |
           mkdir -p dist/linux-x64 && cp -R bin/Talc.vst3 bin/Talc.clap bin/Talc-vst.so docs/Talc-Manual.html dist/linux-x64/
-          cd dist && zip -r Talc-linux-x64.zip linux-x64
+          python3 .github/archive.py Talc linux-x64
       - uses: actions/upload-artifact@v4
         with:
           name: Talc-linux-x64
