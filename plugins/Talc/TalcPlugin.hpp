@@ -1,5 +1,5 @@
 // Talc — DPF plugin wrapper: parameters, programs, MIDI Learn, latency, and direct access for the UI
-// (level history and analyzer). License: MITNC-1.0.
+// (level history and analyzer). License: MIT.
 // Declared in a header so the UI can reach the level history through DPF's direct access.
 #pragma once
 #include "DistrhoPlugin.hpp"
@@ -29,7 +29,7 @@ protected:
     }
     const char* getMaker() const override { return "Epsilon Audio"; }
     const char* getHomePage() const override { return "https://epsilonrecords.com"; }
-    const char* getLicense() const override { return "LicenseRef-MITNC-1.0"; }
+    const char* getLicense() const override { return "MIT"; }
     uint32_t getVersion() const override { return d_version(1, 1, 0); }
 
     void initAudioPort(bool input, uint32_t index, AudioPort& port) override {

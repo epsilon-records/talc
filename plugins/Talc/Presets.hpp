@@ -1,4 +1,4 @@
-// Factory presets (each lists only what it changes from the engine defaults). License: MITNC-1.0.
+// Factory presets (each lists only what it changes from the engine defaults). License: MIT.
 // Engine defaults: Single Vocal, threshold -24 dB, range 8 dB, wide band, sidechain 5.5 kHz high-pass, low-pass off,
 // no look-ahead, linked, stereo, no oversampling.
 #pragma once
