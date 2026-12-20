@@ -1,4 +1,4 @@
-// Talc — plugin entry point. License: MIT.
+// Talc — plugin entry point. License: MITNC-1.0.
 #include "TalcPlugin.hpp"
 
 START_NAMESPACE_DISTRHO

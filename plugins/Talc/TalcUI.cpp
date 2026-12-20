@@ -1,4 +1,4 @@
-// Talc — custom vector UI (DPF/NanoVG). Original design. License: MIT.
+// Talc — custom vector UI (DPF/NanoVG). Original design. License: MITNC-1.0.
 #include "DistrhoUI.hpp"
 #include "TalcPlugin.hpp"
 #include "UserPresets.hpp"
