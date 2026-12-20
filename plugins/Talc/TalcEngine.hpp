@@ -5,7 +5,7 @@
 // Clean-room implementation from public, generic techniques (TPT state-variable filters, RMS detectors,
 // soft-knee gain computer with program-dependent release, Kaiser-windowed-sinc linear-phase FIR band split,
 // windowed-sinc halfband oversampling). No third-party product code, assets or disassembly were used.
-// License: MIT (see LICENSE).
+// License: MITNC-1.0 (see LICENSE).
 
 #pragma once
 #include <atomic>
