@@ -1,4 +1,4 @@
-// Small radix-2 complex FFT for the analyzer. License: MITNC-1.0.
+// Small radix-2 complex FFT for the analyzer. License: GPL-3.0-or-later.
 #pragma once
 #include <cmath>
 #include <complex>

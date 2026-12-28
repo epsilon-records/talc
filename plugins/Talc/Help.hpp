@@ -1,4 +1,4 @@
-// Talc — hover tips and the in-plugin help pages. License: MITNC-1.0.
+// Talc — hover tips and the in-plugin help pages. License: GPL-3.0-or-later.
 #pragma once
 #include "TalcEngine.hpp"
 
